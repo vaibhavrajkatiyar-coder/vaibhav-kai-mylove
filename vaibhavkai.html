@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Girlfriend? 💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .scene {
+            display: none;
+            min-height: 100vh;
+            position: relative;
+            padding: 20px;
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .scene.active {
+            display: flex;
+        }
+
+        /* Scene 1 - Cinematic Intro */
+        .scene1 {
+            background: linear-gradient(45deg, #1a1a2e, #16213e, #0f3460);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+                radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.6), transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            animation: sparkle 3s linear infinite;
+        }
+
+        @keyframes sparkle {
+            0% { opacity: 0.3; }
+            50% { opacity: 1; }
+            100% { opacity: 0.3; }
+        }
+
+        .trailer-text {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 20px 0;
+            opacity: 0;
+            transform: translateY(50px);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .trailer-text.show {
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scene 2 - Loading */
+        .scene2 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .loading-container {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            width: 0%;
+            border-radius: 15px;
+            transition: width 0.5s ease;
+        }
+
+        .loading-text {
+            font-size: 1.5rem;
+            margin: 15px 0;
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+
+        .loading-text.show {
+            animation: slideIn 0.5s ease-out forwards;
+        }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Scene 3 - Playful Tease */
+        .scene3 {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: #333;
+        }
+
+        .floating-emoji {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .comic-bubble {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 25px;
+            margin: 20px 0;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            font-size: 1.3rem;
+            max-width: 500px;
+        }
+
+        .comic-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 15px solid white;
+        }
+
+        .reveal-btn {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .reveal-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Scene 4 - Photo Slideshow */
+        .scene4 {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #333;
+        }
+
+        .slideshow-container {
+            position: relative;
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .slide {
+            display: none;
+            position: relative;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.8);
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            border-radius: 50%;
+        }
+
+        .prev { left: 10px; }
+        .next { right: 10px; }
+
+        /* Scene 5 - Emotional Build-up */
+        .scene5 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .scrolling-text {
+            font-size: 2rem;
+            margin: 30px 0;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .scrolling-text.show {
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        /* Scene 6 - Relationship Evolution */
+        .scene6 {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: #333;
+        }
+
+        .evolution-step {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateX(-50px);
+            font-size: 1.3rem;
+        }
+
+        .evolution-step.show {
+            animation: slideIn 0.8s ease-out forwards;
+        }
+
+        /* Scene 7 - Funny Twist */
+        .scene7 {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #333;
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            margin: 30px 0;
+            max-width: 600px;
+        }
+
+        .choice-buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .choice-btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .yes-btn {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+        }
+
+        .no-btn {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+            position: relative;
+        }
+
+        .no-btn.running {
+            animation: runAway 0.5s ease-out forwards;
+        }
+
+        @keyframes runAway {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(200px); }
+        }
+
+        /* Scene 8 - Proposal Reveal */
+        .scene8 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fireworks {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .firework {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            animation: explode 2s ease-out infinite;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(20);
+                opacity: 0;
+            }
+        }
+
+        .proposal-text {
+            font-size: 3rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .heart-animation {
+            font-size: 4rem;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Scene 9 - Grand Finale */
+        .scene9 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .countdown {
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .finale-text {
+            font-size: 2.5rem;
+            margin: 30px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 2rem;
+            color: #ff6b6b;
+            animation: floatUp 4s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Secret Message */
+        .secret-message {
+            background: white;
+            color: #333;
+            padding: 40px;
+            margin: 50px auto;
+            max-width: 800px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            line-height: 1.8;
+            font-size: 1.1rem;
+            text-align: left;
+        }
+
+        .secret-message h2 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 30px;
+        }
+
+        .milestone {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 5px solid #ff6b6b;
+        }
+
+        .continue-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 20px 0;
+            transition: transform 0.3s ease;
+        }
+
+        .continue-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .trailer-text {
+                font-size: 1.8rem;
+            }
+            
+            .proposal-text {
+                font-size: 2rem;
+            }
+            
+            .finale-text {
+                font-size: 1.8rem;
+            }
+            
+            .choice-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="romantic-song.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Scene 1: Cinematic Intro -->
+    <div class="scene scene1 active" id="scene1">
+        <div class="stars"></div>
+        <div class="trailer-text" id="text1">In a world full of people...</div>
+        <div class="trailer-text" id="text2">I found YOU...</div>
+        <div class="trailer-text" id="text3">This story begins with a stranger...</div>
+        <div class="trailer-text" id="text4">This is not just another story...</div>
+        <div class="trailer-text" id="text5">It's OUR story...</div>
+        <div class="trailer-text" id="text6">And today, it changes forever...</div>
+    </div>
+
+    <!-- Scene 2: Loading Phase -->
+    <div class="scene scene2" id="scene2">
+        <div class="loading-container">
+            <div class="loading-text" id="loading1">Loading courage...</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+            <div class="loading-text" id="loading2">Analyzing your cuteness level... (Result: ERROR: Too High 😍)</div>
+            <div class="loading-text" id="loading3">Checking if my heart can handle this moment... (Nope 💓)</div>
+            <div class="loading-text" id="loading4">Calculating your beauty level... (Error: Too Gorgeous 💖)</div>
+            <div class="loading-text" id="loading5">Installing lifetime love.exe 💕</div>
+            <div class="loading-text" id="loading6">Ready to confess...</div>
+        </div>
+    </div>
+
+    <!-- Scene 3: Playful Tease -->
+    <div class="scene scene3" id="scene3">
+        <div class="floating-emoji" style="top: 10%; left: 10%;">💖</div>
+        <div class="floating-emoji" style="top: 20%; right: 15%;">🥰</div>
+        <div class="floating-emoji" style="bottom: 30%; left: 20%;">💋</div>
+        <div class="floating-emoji" style="bottom: 20%; right: 10%;">💕</div>
+        
+        <div class="comic-bubble">I was nervous to say this...</div>
+        <div class="comic-bubble">I've been wanting to tell you something...</div>
+        <button class="reveal-btn" onclick="nextScene()">✨ Reveal ✨</button>
+    </div>
+
+    <!-- Scene 4: Photo Slideshow -->
+    <div class="scene scene4" id="scene4">
+        <h2 style="margin-bottom: 30px; font-size: 2rem;">See how beautiful you are 💕</h2>
+        <div class="slideshow-container">
+            <div class="slide active">
+                <img src="kyla.jpg" alt="Beautiful Kyla" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmZiNmM1Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyNCIgZmlsbD0iIzMzMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPllvdXIgQmVhdXRpZnVsIFBob3RvIDEg💖</text></svg>'">
+            </div>
+            <div class="slide">
+                <img src="kyla2.jpg" alt="Beautiful Kyla" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmZkNmU5Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyNCIgZmlsbD0iIzMzMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPllvdXIgQmVhdXRpZnVsIFBob3RvIDIg🌹</text></svg>'">
+            </div>
+            <div class="slide">
+                <img src="kyla3.jpg" alt="Beautiful Kyla" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmZlNGU4Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyNCIgZmlsbD0iIzMzMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPllvdXIgQmVhdXRpZnVsIFBob3RvIDMg💕</text></svg>'">
+            </div>
+            <div class="slide">
+                <img src="kyla4.jpg" alt="Beautiful Kyla" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmZmMGY1Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyNCIgZmlsbD0iIzMzMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPllvdXIgQmVhdXRpZnVsIFBob3RvIDQg✨</text></svg>'">
+            </div>
+            <div class="slide">
+                <img src="kyla5.jpg" alt="Beautiful Kyla" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmZmNWZhIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyNCIgZmlsbD0iIzMzMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPllvdXIgQmVhdXRpZnVsIFBob3RvIDUg💖</text></svg>'">
+            </div>
+            
+            <button class="nav-btn prev" onclick="changeSlide(-1)">❮</button>
+            <button class="nav-btn next" onclick="changeSlide(1)">❯</button>
+        </div>
+        <button class="continue-btn" onclick="nextScene()" style="margin-top: 30px;">Continue 💕</button>
+    </div>
+
+    <!-- Scene 5: Emotional Build-up -->
+    <div class="scene scene5" id="scene5">
+        <div class="scrolling-text" id="emotion1">From the first time we talked...</div>
+        <div class="scrolling-text" id="emotion2">To every laugh we shared...</div>
+        <div class="scrolling-text" id="emotion3">To every smile that melted me...</div>
+        <div class="scrolling-text" id="emotion4">I realized something special...</div>
+    </div>
+
+    <!-- Scene 6: Relationship Evolution -->
+    <div class="scene scene6" id="scene6">
+        <h2 style="margin-bottom: 30px; font-size: 2rem;">Our Beautiful Journey 💕</h2>
+        <div class="evolution-step" id="step1">👥 Strangers who met by chance</div>
+        <div class="evolution-step" id="step2">😊 Friends who shared laughs</div>
+        <div class="evolution-step" id="step3">👫 Best friends who shared secrets</div>
+        <div class="evolution-step" id="step4">💕 And now, something more beautiful</div>
+    </div>
+
+    <!-- Scene 7: Funny Twist -->
+    <div class="scene scene7" id="scene7">
+        <div class="question-text">
+            So... will you accept me as your personal comedian 😂, your official food partner 🍕, travel buddy ✈️ and your biggest fan forever 💕?
+        </div>
+        <div class="choice-buttons">
+            <button class="choice-btn yes-btn" onclick="handleYes()">YES ✅</button>
+            <button class="choice-btn no-btn" id="noBtn" onclick="handleNo()">NO ❌</button>
+        </div>
+    </div>
+
+    <!-- Scene 8: Proposal Reveal -->
+    <div class="scene scene8" id="scene8">
+        <div class="fireworks" id="fireworks"></div>
+        <div class="heart-animation">💖</div>
+        <div class="proposal-text">Will You Be My Girlfriend?</div>
+        <div class="heart-animation">💍</div>
+    </div>
+
+    <!-- Scene 9: Grand Finale -->
+    <div class="scene scene9" id="scene9">
+        <div class="floating-hearts" id="floatingHearts"></div>
+        <div class="countdown" id="countdown"></div>
+        <div class="finale-text" id="finaleText" style="display: none;">Forever starts now ✨</div>
+        <div class="finale-text" id="finalMessage" style="display: none;">And let's make this the most beautiful love story eternal ❤️</div>
+        
+        <!-- Secret Message -->
+        <div class="secret-message" id="secretMessage" style="display: none;">
+            <h2>My Love, My Miss Everything 💖</h2>
+            <p>I know words may never be enough, but this is my heart speaking to you. Who would have thought that one random message in a bottle would lead me to you? We started our journey as two complete strangers, meeting unexpectedly through the Bottled app. What began as a simple hello soon became conversations that stretched into laughter, comfort, and a friendship I never knew I needed.</p>
+            
+            <p>From strangers to friends, then to best friends who shared secrets, silly jokes, and the little pieces of our everyday lives, our bond grew stronger with every word we exchanged.</p>
+            
+            <p>And somewhere along the way, without even realizing it, friendship turned into something deeper: love. A love that feels like home, a love that is patient, a love that is kind, a love that is ours.</p>
+            
+            <p>What makes you so special is not just who you are, but how you love. Your love is unique, woven beautifully through all five love languages. You show it through your acts of service, always putting effort and care into the smallest things you do for me. You give me your quality time, making me feel like no one else in the world matters. You exchange gifts that carry pieces of your heart. You give me your touch, that comforts me even across the distance, making me feel safe. And most of all, you bless me with your sweetest words of affirmation, words that heal, inspire, and remind me how lucky I am to be loved by you.</p>
+            
+            <h3>Our Unforgettable Milestones:</h3>
+            
+            <div class="milestone">
+                🌸 On 31st July 2025, you called me "baby" for the very first time. That single word melted my heart and I knew from that moment that you were mine, and I was yours.
+            </div>
+            
+            <div class="milestone">
+                🌸 On 9th August 2025, you called me januu and palangga for the first time—words that made me feel cherished, truly yours in every sense.
+            </div>
+            
+            <div class="milestone">
+                🌸 On 10th August 2025, at 10:23 PM IST, you accepted my proposal. In that moment, the world stood still, and our lives changed forever. We officially became a couple, and I knew I had found my forever.
+            </div>
+            
+            <div class="milestone">
+                🌸 We now celebrate our anniversaries on two special dates:<br>
+                10th August, under India's sky.<br>
+                11th August, under the Philippines' stars.<br>
+                Two dates, two countries, one love that binds us across oceans.
+            </div>
+            
+            <div class="milestone">
+                🌸 And on 31st August 2025, you made me the happiest man alive when you took an oath for me. A vow of loyalty, of love, of forever. A promise that sealed us together, stronger than ever. That day, you gave me not just your love, but your eternity.
+            </div>
+            
+            <p>When I look back, I see how far we've come. From a message in a bottle to becoming each other's world, our love story feels like fate's greatest gift. A story of friendship that grew into love. A story of two souls who were always meant to find each other, no matter the distance. A story as deep as the ocean, as endless as the sky, and as unshakable as the promises we've made.</p>
+            
+            <p>And now, every time I think of you, I smile knowing that my best friend is also my greatest love. You are my peace, my joy, my home and my forever. I don't need to search for happiness anymore, it has always been you.</p>
+            
+            <p>So here I am, once again, not just asking you to be my girlfriend, but promising to be your man in every way: to love you when days are bright and when nights are dark, to cheer for you in your victories and hold you in your struggles, to choose you every single day without hesitation, and to make our love story one the world would envy.</p>
+            
+            <p>Because ours is not just a story, it's fate, friendship and forever.<br>
+            And if I had to live a thousand lifetimes, I'd find you in every single one. ❤️</p>
+            
+            <p style="text-align: center; font-weight: bold; margin-top: 30px;">
+                Always and Forever Yours,<br>
+                Vaibhav Raj Katiyar
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let currentScene = 1;
+        let currentSlide = 0;
+        const totalSlides = 5;
+
+        // Start background music
+        document.addEventListener('DOMContentLoaded', function() {
+            const music = document.getElementById('bgMusic');
+            music.volume = 0.3;
+            music.play().catch(e => console.log('Music autoplay prevented'));
+            
+            // Start Scene 1 animation
+            startScene1();
+        });
+
+        function startScene1() {
+            const texts = ['text1', 'text2', 'text3', 'text4', 'text5', 'text6'];
+            texts.forEach((textId, index) => {
+                setTimeout(() => {
+                    document.getElementById(textId).classList.add('show');
+                }, index * 2000);
+            });
+            
+            // Auto transition to scene 2
+            setTimeout(() => {
+                nextScene();
+            }, 14000);
+        }
+
+        function nextScene() {
+            document.querySelector('.scene.active').classList.remove('active');
+            currentScene++;
+            
+            if (currentScene <= 9) {
+                document.getElementById(`scene${currentScene}`).classList.add('active');
+                
+                // Handle specific scene animations
+                switch(currentScene) {
+                    case 2:
+                        startLoadingAnimation();
+                        break;
+                    case 5:
+                        startEmotionalBuildUp();
+                        break;
+                    case 6:
+                        startEvolutionAnimation();
+                        break;
+                    case 8:
+                        startProposalAnimation();
+                        break;
+                    case 9:
+                        startFinaleAnimation();
+                        break;
+                }
+            }
+        }
+
+        function startLoadingAnimation() {
+            const loadingTexts = ['loading1', 'loading2', 'loading3', 'loading4', 'loading5', 'loading6'];
+            const progressBar = document.getElementById('progressBar');
+            
+            loadingTexts.forEach((textId, index) => {
+                setTimeout(() => {
+                    document.getElementById(textId).classList.add('show');
+                    progressBar.style.width = `${(index + 1) * 16.67}%`;
+                    
+                    // Play sound effect
+                    playSound('beep');
+                }, index * 1500);
+            });
+            
+            // Auto transition
+            setTimeout(() => {
+                nextScene();
+            }, 10000);
+        }
+
+        function startEmotionalBuildUp() {
+            const emotions = ['emotion1', 'emotion2', 'emotion3', 'emotion4'];
+            emotions.forEach((emotionId, index) => {
+                setTimeout(() => {
+                    document.getElementById(emotionId).classList.add('show');
+                }, index * 2000);
+            });
+            
+            // Auto transition
+            setTimeout(() => {
+                nextScene();
+            }, 10000);
+        }
+
+        function startEvolutionAnimation() {
+            const steps = ['step1', 'step2', 'step3', 'step4'];
+            steps.forEach((stepId, index) => {
+                setTimeout(() => {
+                    document.getElementById(stepId).classList.add('show');
+                    playSound('page-turn');
+                }, index * 1500);
+            });
+            
+            // Auto transition
+            setTimeout(() => {
+                nextScene();
+            }, 8000);
+        }
+
+        function changeSlide(direction) {
+            document.querySelectorAll('.slide')[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+            document.querySelectorAll('.slide')[currentSlide].classList.add('active');
+        }
+
+        function handleYes() {
+            nextScene();
+        }
+
+        function handleNo() {
+            const noBtn = document.getElementById('noBtn');
+            noBtn.classList.add('running');
+            
+            setTimeout(() => {
+                noBtn.style.display = 'none';
+                // Create a new NO button in a different position
+                const newNoBtn = document.createElement('button');
+                newNoBtn.className = 'choice-btn no-btn';
+                newNoBtn.textContent = 'NO ❌';
+                newNoBtn.onclick = handleNo;
+                newNoBtn.style.position = 'absolute';
+                newNoBtn.style.top = Math.random() * 60 + 20 + '%';
+                newNoBtn.style.left = Math.random() * 60 + 20 + '%';
+                document.getElementById('scene7').appendChild(newNoBtn);
+            }, 500);
+        }
+
+        function startProposalAnimation() {
+            // Create fireworks
+            createFireworks();
+            playSound('fireworks');
+            
+            // Auto transition
+            setTimeout(() => {
+                nextScene();
+            }, 5000);
+        }
+
+        function startFinaleAnimation() {
+            // Create floating hearts
+            createFloatingHearts();
+            
+            // Countdown
+            let count = 3;
+            const countdownEl = document.getElementById('countdown');
+            const countdownInterval = setInterval(() => {
+                countdownEl.textContent = count;
+                playSound('heartbeat');
+                count--;
+                
+                if (count < 0) {
+                    clearInterval(countdownInterval);
+                    countdownEl.style.display = 'none';
+                    document.getElementById('finaleText').style.display = 'block';
+                    
+                    setTimeout(() => {
+                        document.getElementById('finalMessage').style.display = 'block';
+                        
+                        setTimeout(() => {
+                            document.getElementById('secretMessage').style.display = 'block';
+                        }, 3000);
+                    }, 2000);
+                }
+            }, 1000);
+        }
+
+        function createFireworks() {
+            const fireworksContainer = document.getElementById('fireworks');
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    firework.className = 'firework';
+                    firework.style.left = Math.random() * 100 + '%';
+                    firework.style.top = Math.random() * 100 + '%';
+                    firework.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                    fireworksContainer.appendChild(firework);
+                    
+                    setTimeout(() => {
+                        firework.remove();
+                    }, 2000);
+                }, i * 200);
+            }
+        }
+
+        function createFloatingHearts() {
+            const heartsContainer = document.getElementById('floatingHearts');
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = ['💖', '💕', '💗', '💝'][Math.floor(Math.random() * 4)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                heartsContainer.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 4000);
+            }, 300);
+        }
+
+        function playSound(type) {
+            // Create audio context for sound effects
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            switch(type) {
+                case 'beep':
+                    oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+                    break;
+                case 'heartbeat':
+                    oscillator.frequency.setValueAtTime(200, audioContext.currentTime);
+                    break;
+                case 'fireworks':
+                    oscillator.frequency.setValueAtTime(1000, audioContext.currentTime);
+                    break;
+                case 'page-turn':
+                    oscillator.frequency.setValueAtTime(400, audioContext.currentTime);
+                    break;
+            }
+            
+            gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.5);
+        }
+
+        // Handle click anywhere to start music (for browsers that block autoplay)
+        document.addEventListener('click', function() {
+            const music = document.getElementById('bgMusic');
+            if (music.paused) {
+                music.play().catch(e => console.log('Music play failed'));
+            }
+        }, { once: true });
+    </script>
+</body>
+</html>
